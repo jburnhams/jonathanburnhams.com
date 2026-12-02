@@ -200,7 +200,7 @@ export function codePage(template, data) {
     `<figure><img src="${e(p.image.src)}-800.webp" width="800" height="500" alt="${e(p.image.alt)}" loading="lazy" /><figcaption>${e(p.image.caption)}</figcaption></figure>`,
     ...p.body.map((b) => `<p>${e(b)}</p>`),
     `<p>Built with: ${e(p.built.join(', '))}. ${e(p.checked)}</p>`,
-    `<p>${p.links.map((l) => `<a href="${e(l.href)}">${e(l.label)}</a>`).join(' · ')}</p></article>`,
+    `<p>${p.links.map((l) => `<a href="${e(l.href)}">${e(l.label)}</a>`).join(' · ')}${p.play ? ` · <a href="${e(p.play.src)}">Play</a>` : ''}</p></article>`,
   ].join('');
   const sections = data.categories.map((c) => `<section><h2>${e(c.title)}</h2><p>${e(c.intro)}</p>${c.projects.map(project).join('')}</section>`);
   const names = data.categories.flatMap((c) => c.projects.map((p) => p.name));

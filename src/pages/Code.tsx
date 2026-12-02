@@ -4,10 +4,11 @@
 // not a grid of cards. Each project is a row: its name, one sentence and its links on the start
 // side, the longer account on the end side. Words live in src/data/projects.json, shared with the
 // static HTML the build writes for /code/ (scripts/race-pages.mjs).
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { Button } from 'strata-react';
 import { sessionPhoto, usePhotoPalette } from '../backgrounds';
 import { PlainBand } from '../components/PhotoBand';
-import { GITHUB, categories, type Project } from '../data/projects';
+import { GITHUB, categories, type Project, type ProjectImage, type ProjectPlay } from '../data/projects';
 
 // A link to another site, drawn as strata's TextLink. Not TextLink itself: in strata-react 1.3.x
 // TextLink runs an `href` through React Router's useHref, which turns https://github.com/x into
@@ -17,6 +18,55 @@ function OutLink({ href, label, children }: { href: string; label?: string; chil
     <a href={href} aria-label={label} className="rounded-control text-primary-11 underline underline-offset-4 transition-state hover:text-primary-12">
       {children}
     </a>
+  );
+}
+
+const pictureClass = 'h-auto w-full rounded-surface border border-border bg-muted';
+
+function Img({ image }: { image: ProjectImage }) {
+  return (
+    <img
+      src={`${image.src}-1600.webp`}
+      srcSet={`${image.src}-800.webp 800w, ${image.src}-1600.webp 1600w`}
+      sizes="(min-width: 72rem) 44rem, (min-width: 48rem) 66vw, 100vw"
+      width={1600}
+      height={1000}
+      loading="lazy"
+      decoding="async"
+      alt={image.alt}
+      className={pictureClass}
+    />
+  );
+}
+
+function Picture({ image }: { image: ProjectImage }) {
+  return (
+    <figure className="grid gap-2">
+      <Img image={image} />
+      <figcaption className="type-caption text-muted-foreground">{image.caption}</figcaption>
+    </figure>
+  );
+}
+
+// A project that runs here: its picture with one button, and the project's own page in an iframe
+// once pressed. Not before: quake2ts downloads id's 39 MB demo, which a visitor reading the page
+// has not asked for. The frame takes the picture's place at the same size, so nothing below moves.
+function PlayHere({ play, image }: { play: ProjectPlay; image: ProjectImage }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <figure className="grid gap-2">
+      {playing ? (
+        <iframe src={play.src} title={play.title} allow="fullscreen" className={pictureClass} style={{ aspectRatio: '16 / 10' }} />
+      ) : (
+        <div className="relative">
+          <Img image={image} />
+          <div className="absolute inset-0 grid place-items-center">
+            <Button variant="default" onPress={() => setPlaying(true)}>Play it here</Button>
+          </div>
+        </div>
+      )}
+      <figcaption className="type-caption text-muted-foreground">{playing ? play.note : `${image.caption} ${play.note}`}</figcaption>
+    </figure>
   );
 }
 
@@ -36,20 +86,7 @@ function ProjectRow({ project }: { project: Project }) {
         </ul>
       </div>
       <div className="grid content-start gap-4 md:col-span-2">
-        <figure className="grid gap-2">
-          <img
-            src={`${project.image.src}-1600.webp`}
-            srcSet={`${project.image.src}-800.webp 800w, ${project.image.src}-1600.webp 1600w`}
-            sizes="(min-width: 72rem) 44rem, (min-width: 48rem) 66vw, 100vw"
-            width={1600}
-            height={1000}
-            loading="lazy"
-            decoding="async"
-            alt={project.image.alt}
-            className="h-auto w-full rounded-surface border border-border bg-muted"
-          />
-          <figcaption className="type-caption text-muted-foreground">{project.image.caption}</figcaption>
-        </figure>
+        {project.play ? <PlayHere play={project.play} image={project.image} /> : <Picture image={project.image} />}
         {project.body.map(p => <p key={p.slice(0, 32)} className="type-body max-w-prose text-muted-foreground">{p}</p>)}
         <dl className="grid max-w-prose gap-x-4 gap-y-2 type-body-sm sm:grid-cols-4">
           <dt className="type-label">Built with</dt>

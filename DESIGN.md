@@ -76,7 +76,10 @@ display serif, no mono labels as decoration.
 - **Code:** replaces the bare GitHub link. A few projects by category, each a row: name, one
   sentence and its links at the start; a picture of it working (16:10, in `public/code/`, captioned
   with what it shows), the problem it solves, what it is built with and how it is tested and
-  shipped at the end. A list to read down, not a card grid. The GitHub profile is linked
+  shipped at the end. A list to read down, not a card grid. A project that runs in the browser
+  (quake2ts, under **Fun**) shows its picture with one "Play it here" button, and only then loads
+  its own `/embed/...` page in an iframe in the picture's place: the game downloads 39 MB, which a
+  reader has not asked for. The GitHub profile is linked
   from the intro. Words live in `src/data/projects.json`, which the build also writes into
   `dist/code/index.html` as plain HTML, so a shared link reads in full before the app loads.
 - **Other pages:** strata's `AppShell` is not used (five links do not need a sidebar). A slim
