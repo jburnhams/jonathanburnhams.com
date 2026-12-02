@@ -176,6 +176,47 @@
           }
         }
       ]
+    },
+    {
+      "id": "fun",
+      "title": "Fun",
+      "intro": "Things I build because I want to see them work.",
+      "projects": [
+        {
+          "name": "quake2ts",
+          "summary": "Quake 2 rewritten by hand in TypeScript: id Software's engine and game reimplemented, not compiled to WebAssembly or transpiled from C. You can play its first level here.",
+          "body": [
+            "quake2ts ports the Quake 2 engine and game from id's C source one piece at a time: the file formats, the map's collision, player movement, the game's entities and monsters, the client and server, and a renderer with WebGL and WebGPU back ends. Each piece comes out as a library that works on its own.",
+            "Every piece is checked against the original. Differential tests run the port beside id's unmodified C, collision is compared trace by trace with the C code's own, the two renderers agree to within a fraction of a percent, and a browser test walks demo1 from the start to the exit. Its site has labs that take each system apart: movement, traces, lighting, visibility, network lag and the monsters' AI."
+          ],
+          "built": [
+            "TypeScript",
+            "WebGL 2 and WebGPU",
+            "strata-react for the site"
+          ],
+          "checked": "Differential tests against id's C, unit, integration and browser tests, and visual tests of both renderers, all in CI.",
+          "image": {
+            "src": "/code/quake2ts",
+            "alt": "A first-person view of a dim Quake 2 warehouse with crates, a pillar and a guard in the distance",
+            "caption": "A frame of the demo's recorded playthrough, drawn by quake2ts."
+          },
+          "play": {
+            "src": "https://quake2.jonathanburnhams.com/embed/play",
+            "title": "Quake 2's demo1, running on quake2ts",
+            "note": "Loads id's free Quake 2 demo (39 MB) once, the first time. Needs a keyboard and mouse; no sound yet."
+          },
+          "links": [
+            {
+              "label": "Source",
+              "href": "https://github.com/jburnhams/quake2"
+            },
+            {
+              "label": "Site and labs",
+              "href": "https://quake2.jonathanburnhams.com/"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

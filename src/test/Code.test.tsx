@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { renderWithStrata } from 'strata-react/testing'
 import Code from '../pages/Code'
@@ -28,9 +29,23 @@ describe('Code page', () => {
 
   it('gives every project a source link first and at least one paragraph', () => {
     for (const p of categories.flatMap(c => c.projects)) {
-      expect(p.links[0]).toEqual({ label: 'Source', href: `https://github.com/jburnhams/${p.name}` })
+      expect(p.links[0].label).toBe('Source')
+      expect(p.links[0].href).toMatch(/^https:\/\/github\.com\/jburnhams\//)
       expect(p.body.length).toBeGreaterThan(0)
       expect(existsSync(`public${p.image.src}-800.webp`) && existsSync(`public${p.image.src}-1600.webp`)).toBe(true)
     }
+  })
+  it('loads Quake 2 in the Fun section only when asked, in a frame that may go full screen', async () => {
+    const user = userEvent.setup()
+    renderWithStrata(<Code />)
+    const fun = screen.getByRole('region', { name: 'Fun' })
+    const quake = within(fun).getByRole('article', { name: 'quake2ts' })
+    expect(within(quake).getByText(/not compiled to WebAssembly/)).toBeInTheDocument()
+    expect(within(quake).getByRole('link', { name: 'quake2ts: Site and labs' })).toHaveAttribute('href', 'https://quake2.jonathanburnhams.com/')
+    expect(document.querySelector('iframe')).toBeNull()
+    await user.click(within(quake).getByRole('button', { name: 'Play it here' }))
+    const frame = within(quake).getByTitle(/demo1, running on quake2ts/)
+    expect(frame).toHaveAttribute('src', 'https://quake2.jonathanburnhams.com/embed/play')
+    expect(frame).toHaveAttribute('allow', 'fullscreen')
   })
 })
