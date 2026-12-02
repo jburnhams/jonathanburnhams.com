@@ -1,9 +1,9 @@
-// Projects. One question: "What does he build, and is it any good?" Finding: a few things he has
+// Code. One question: "What does he build, and is it any good?" Finding: a few things he has
 // written and published, each with the problem it solves, what it is made of and how it is kept
 // working; everything else is one link away on GitHub. Read mode (DESIGN.md): a list to read down,
 // not a grid of cards. Each project is a row: its name, one sentence and its links on the start
 // side, the longer account on the end side. Words live in src/data/projects.json, shared with the
-// static HTML the build writes for /projects/ (scripts/race-pages.mjs).
+// static HTML the build writes for /code/ (scripts/race-pages.mjs).
 import type { ReactNode } from 'react';
 import { sessionPhoto, usePhotoPalette } from '../backgrounds';
 import { PlainBand } from '../components/PhotoBand';
@@ -36,6 +36,20 @@ function ProjectRow({ project }: { project: Project }) {
         </ul>
       </div>
       <div className="grid content-start gap-4 md:col-span-2">
+        <figure className="grid gap-2">
+          <img
+            src={`${project.image.src}-1600.webp`}
+            srcSet={`${project.image.src}-800.webp 800w, ${project.image.src}-1600.webp 1600w`}
+            sizes="(min-width: 72rem) 44rem, (min-width: 48rem) 66vw, 100vw"
+            width={1600}
+            height={1000}
+            loading="lazy"
+            decoding="async"
+            alt={project.image.alt}
+            className="h-auto w-full rounded-surface border border-border bg-muted"
+          />
+          <figcaption className="type-caption text-muted-foreground">{project.image.caption}</figcaption>
+        </figure>
         {project.body.map(p => <p key={p.slice(0, 32)} className="type-body max-w-prose text-muted-foreground">{p}</p>)}
         <dl className="grid max-w-prose gap-x-4 gap-y-2 type-body-sm sm:grid-cols-4">
           <dt className="type-label">Built with</dt>
@@ -48,11 +62,11 @@ function ProjectRow({ project }: { project: Project }) {
   );
 }
 
-export default function Projects() {
+export default function Code() {
   usePhotoPalette(sessionPhoto());
   return (
     <>
-      <PlainBand title="Projects">
+      <PlainBand title="Code">
         <p>
           Software I have written and keep up, starting with the libraries. Everything else is
           on <OutLink href={GITHUB}>GitHub</OutLink>.

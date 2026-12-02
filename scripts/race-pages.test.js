@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  assignSlugs, escapeHtml, homePage, projectsPage, jsonLd, trainingPage, raceList, racePage, runningIndexPage, scriptJson, sitemap, slugify, summary,
+  assignSlugs, escapeHtml, homePage, codePage, jsonLd, trainingPage, raceList, racePage, runningIndexPage, scriptJson, sitemap, slugify, summary,
 } from './race-pages.mjs';
 
 const TEMPLATE = `<!doctype html><html><head>
@@ -80,7 +80,7 @@ describe('race pages', () => {
     const html = homePage(TEMPLATE);
     expect(html).toContain('<a href="/running/" class="type-heading">Running</a>');
     expect(html).toContain('<a href="/training/" class="type-heading">Training</a>');
-    expect(html).toContain('<a href="/projects/" class="type-heading">Projects</a>');
+    expect(html).toContain('<a href="/code/" class="type-heading">Code</a>');
     expect(html).not.toContain('https://github.com/jburnhams');
     expect(html).toContain('<h1 class="type-name text-balance">Jonathan Burnhams</h1>');
     expect(html).toContain('<title>Jonathan Burnhams</title>'); // head unchanged
@@ -94,17 +94,18 @@ describe('race pages', () => {
     expect(html).toContain('<div id="root"></div>');
   });
 
-  it('writes /projects/ in full as plain HTML, escaped, with the GitHub profile', () => {
+  it('writes /code/ in full as plain HTML, escaped, with the GitHub profile', () => {
     const data = {
       github: 'https://github.com/someone',
       categories: [{ id: 'oss', title: 'Open source', intro: 'Libraries.', projects: [
-        { name: 'lib', summary: 'Does <things>.', body: ['Why.'], built: ['TypeScript'], checked: 'Tests.', links: [{ label: 'Source', href: 'https://github.com/someone/lib' }] },
+        { name: 'lib', summary: 'Does <things>.', body: ['Why.'], built: ['TypeScript'], checked: 'Tests.', image: { src: '/code/lib', alt: 'A picture', caption: 'What it shows.' }, links: [{ label: 'Source', href: 'https://github.com/someone/lib' }] },
       ] }],
     };
-    const html = projectsPage(TEMPLATE, data);
-    expect(html).toContain('<title>Projects | Jonathan Burnhams</title>');
-    expect(html).toContain('<link rel="canonical" href="https://www.jonathanburnhams.com/projects/" />');
+    const html = codePage(TEMPLATE, data);
+    expect(html).toContain('<title>Code | Jonathan Burnhams</title>');
+    expect(html).toContain('<link rel="canonical" href="https://www.jonathanburnhams.com/code/" />');
     expect(html).toContain('<h3>lib</h3><p>Does &lt;things&gt;.</p>');
+    expect(html).toContain('<img src="/code/lib-800.webp" width="800" height="500" alt="A picture" loading="lazy" />');
     expect(html).toContain('<a href="https://github.com/someone/lib">Source</a>');
     expect(html).toContain('<a href="https://github.com/someone">GitHub</a>');
   });

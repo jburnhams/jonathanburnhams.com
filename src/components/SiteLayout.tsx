@@ -1,5 +1,5 @@
 // The frame of every page but the homepage: his name (home), the same five places (GitHub is
-// reached through Projects), and the colour-scheme choice (the site has no settings page, so it
+// reached through Code), and the colour-scheme choice (the site has no settings page, so it
 // is the compact one in the header).
 // No sidebar: five links do not need an app shell. The page's own photo, where it has one, is a
 // band under this header (PhotoBand), and its palette colours the page.
@@ -9,7 +9,7 @@ import { ColorSchemeChoice, cn } from 'strata-react';
 const PLACES = [
   { label: 'Running', to: '/running' },
   { label: 'Training', to: '/training' },
-  { label: 'Projects', to: '/projects' },
+  { label: 'Code', to: '/code' },
 ];
 const ELSEWHERE = [
   { label: 'Strava', href: 'https://www.strava.com/athletes/jburnhams' },

@@ -4,7 +4,7 @@
     {
       "id": "open-source",
       "title": "Open source",
-      "intro": "Libraries I have published to npm under the MIT licence.",
+      "intro": "Libraries I have published to npm and PyPI under the MIT licence.",
       "projects": [
         {
           "name": "strata-react",
@@ -13,13 +13,67 @@
             "Most interface bugs are a state nobody drew: the table with no rows, the button pressed twice, the error that says \"Something went wrong\". In strata-react those states are in the types, so a data view does not compile without its loading skeleton and its empty state, and a button that waits on the server needs the word it shows when it is done.",
             "Keyboard, focus and screen-reader behaviour come from React Aria. Styling is Tailwind v4 with the stock palette removed, so only the theme's named colours and sizes exist and an app cannot drift off them. Every rule traces back to written research on what makes an interface good, which is public too. This site is built on it."
           ],
-          "built": ["React 19", "TypeScript", "React Aria", "Tailwind v4", "TanStack Query and Table", "Vite"],
+          "built": [
+            "React 19",
+            "TypeScript",
+            "React Aria",
+            "Tailwind v4",
+            "TanStack Query and Table",
+            "Vite"
+          ],
           "checked": "Unit tests written the way a person uses the screen (Testing Library and MSW, no mocked modules), every component in Storybook in every state, over 1,100 screenshots compared in light and dark on every change, and an API reference for every export.",
           "links": [
-            { "label": "Source", "href": "https://github.com/jburnhams/strata-react" },
-            { "label": "npm", "href": "https://www.npmjs.com/package/strata-react" },
-            { "label": "Components", "href": "https://jburnhams.github.io/strata-react/" },
-            { "label": "Research", "href": "https://github.com/jburnhams/ux-research" }
+            {
+              "label": "Source",
+              "href": "https://github.com/jburnhams/strata-react"
+            },
+            {
+              "label": "npm",
+              "href": "https://www.npmjs.com/package/strata-react"
+            },
+            {
+              "label": "Components",
+              "href": "https://jburnhams.github.io/strata-react/"
+            },
+            {
+              "label": "Research",
+              "href": "https://github.com/jburnhams/ux-research"
+            }
+          ],
+          "image": {
+            "src": "/code/strata-react",
+            "alt": "A dashboard for a pottery studio's kiln room: three readings, a firing chart and a table of members' work",
+            "caption": "The kiln-room screen from strata-react's Storybook, a made-up pottery studio its components are tested in."
+          }
+        },
+        {
+          "name": "strata-python",
+          "summary": "The shared server half of my Python apps: settings, a FastAPI app with health and system routes, command-line tools, background jobs and resumable pipelines, written once instead of copied into each app.",
+          "body": [
+            "Each of my Python web apps (a FastAPI server and a command line) used to carry its own drifting copy of the same plumbing. strata-python holds it once: settings in one file with environment overrides and validation, a server that answers health, settings and system routes in the same shape everywhere, a doctor command that says what is missing, a polite HTTP client that keeps to other people's rate limits, and atomic file writes.",
+            "For work that outlives a request it has a durable job queue with retries, dedupe and crash recovery, and pipelines of versioned stages that cache each step, so a re-run does only what changed and waits at a person's approval. It writes its OpenAPI schema for strata-react's type generator and serves the system route strata-react's system panel draws, so a Python server and a React screen are built as one."
+          ],
+          "built": [
+            "Python 3.11+",
+            "FastAPI",
+            "pydantic",
+            "SQLAlchemy and Alembic (optional)"
+          ],
+          "checked": "Type-checked with pyright and ty, linted with ruff, and tested with pytest in random order and in parallel, with coverage; published to PyPI.",
+          "image": {
+            "src": "/code/strata-python",
+            "alt": "A short Python file using strata-python beside a terminal running its doctor, health and settings commands",
+            "caption": "A small app on strata-python: its doctor command finding a missing module, and the health and settings routes it gets without writing them."
+          },
+          "links": [
+            {
+              "label": "Source",
+              "href": "https://github.com/jburnhams/strata-python"
+            },
+            {
+              "label": "PyPI",
+              "href": "https://pypi.org/project/strata-python/"
+            }
           ]
         },
         {
@@ -29,13 +83,31 @@
             "Browsers cap how big a canvas can be, and decoding every photo at once runs out of memory, so a contact sheet or a long panorama fails just when it gets big enough to be useful. image-stitch reads and writes as a stream instead, a band of rows at a time.",
             "PNG, JPEG and HEIC go in; PNG or JPEG comes out, laid out as a grid, as rows that wrap at a width, as masonry columns, or with images placed freely and blended through their transparency. JPEG output uses my WebAssembly build of a Rust encoder that works strip by strip."
           ],
-          "built": ["TypeScript", "Rust compiled to WebAssembly", "Node and browser"],
+          "built": [
+            "TypeScript",
+            "Rust compiled to WebAssembly",
+            "Node and browser"
+          ],
           "checked": "Ships ESM, CommonJS, a browser bundle and a Deno entry, each typed and source-mapped, with a live demo.",
           "links": [
-            { "label": "Source", "href": "https://github.com/jburnhams/image-stitch" },
-            { "label": "npm", "href": "https://www.npmjs.com/package/image-stitch" },
-            { "label": "Demo", "href": "https://jburnhams.github.io/image-stitch/" }
-          ]
+            {
+              "label": "Source",
+              "href": "https://github.com/jburnhams/image-stitch"
+            },
+            {
+              "label": "npm",
+              "href": "https://www.npmjs.com/package/image-stitch"
+            },
+            {
+              "label": "Demo",
+              "href": "https://jburnhams.github.io/image-stitch/"
+            }
+          ],
+          "image": {
+            "src": "/code/image-stitch",
+            "alt": "Twelve mountain and coast photos in a four-by-three grid",
+            "caption": "Twelve of my race photos joined into one image by image-stitch."
+          }
         },
         {
           "name": "leaflet-node",
@@ -44,13 +116,31 @@
             "Leaflet assumes a browser, so drawing a map image on a server usually means starting a headless one. leaflet-node gives Leaflet a simulated window and a native canvas instead, adds toBuffer and saveImage, and leaves the rest of the API exactly as Leaflet's, so existing map code needs no changes.",
             "strata-react's route map is tested with it: the map's layers are drawn to pixels in Node and checked against the route's geometry, something a browser-free test could not see before."
           ],
-          "built": ["TypeScript", "jsdom", "native canvas (@napi-rs/canvas)"],
+          "built": [
+            "TypeScript",
+            "jsdom",
+            "native canvas (@napi-rs/canvas)"
+          ],
           "checked": "CI on every push, and an examples page that draws each map in the browser and from Node side by side.",
           "links": [
-            { "label": "Source", "href": "https://github.com/jburnhams/leaflet-node" },
-            { "label": "npm", "href": "https://www.npmjs.com/package/leaflet-node" },
-            { "label": "Examples", "href": "https://jburnhams.github.io/leaflet-node/" }
-          ]
+            {
+              "label": "Source",
+              "href": "https://github.com/jburnhams/leaflet-node"
+            },
+            {
+              "label": "npm",
+              "href": "https://www.npmjs.com/package/leaflet-node"
+            },
+            {
+              "label": "Examples",
+              "href": "https://jburnhams.github.io/leaflet-node/"
+            }
+          ],
+          "image": {
+            "src": "/code/leaflet-node",
+            "alt": "A map of the Aosta Valley with the Tor des Géants loop drawn on it",
+            "caption": "The Tor des Géants route, drawn by leaflet-node in Node with no browser. Map © OpenStreetMap contributors."
+          }
         },
         {
           "name": "rom-scout",
@@ -59,13 +149,31 @@
             "It hashes a ROM or a zip of one (CRC32, MD5 and SHA-1), looks it up on a Hasheous server for its title, platform and box art, and starts it in the page through EmulatorJS, with saves kept in the browser.",
             "The same code runs in Node and the browser: it uses Web Crypto where it exists, so no Node modules end up in a browser bundle."
           ],
-          "built": ["TypeScript", "Web Crypto", "EmulatorJS"],
+          "built": [
+            "TypeScript",
+            "Web Crypto",
+            "EmulatorJS"
+          ],
           "checked": "Ships ESM, CommonJS and browser bundles with full type definitions, with a live demo.",
           "links": [
-            { "label": "Source", "href": "https://github.com/jburnhams/rom-scout" },
-            { "label": "npm", "href": "https://www.npmjs.com/package/rom-scout" },
-            { "label": "Demo", "href": "https://jburnhams.github.io/rom-scout/" }
-          ]
+            {
+              "label": "Source",
+              "href": "https://github.com/jburnhams/rom-scout"
+            },
+            {
+              "label": "npm",
+              "href": "https://www.npmjs.com/package/rom-scout"
+            },
+            {
+              "label": "Demo",
+              "href": "https://jburnhams.github.io/rom-scout/"
+            }
+          ],
+          "image": {
+            "src": "/code/rom-scout",
+            "alt": "Sonic the Hedgehog running through Green Hill Zone",
+            "caption": "Sonic the Hedgehog for the Master System, identified and playing in rom-scout's demo player."
+          }
         }
       ]
     }

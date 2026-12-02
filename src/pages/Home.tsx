@@ -18,7 +18,7 @@ declare global {
 const PLACES: { label: string; to?: string; href?: string }[] = [
   { label: 'Running', to: '/running' },
   { label: 'Training', to: '/training' },
-  { label: 'Projects', to: '/projects' },
+  { label: 'Code', to: '/code' },
   { label: 'Strava', href: 'https://www.strava.com/athletes/jburnhams' },
   { label: 'YouTube', href: 'https://www.youtube.com/@JonathanBurnhams' },
 ];
