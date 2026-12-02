@@ -12,7 +12,7 @@ purpose.
   write-up. **The homepage's one job:** say who this is and send the visitor to the races,
   training, videos or code.
 - **Modes:** the homepage is **Experience** (the photo leads, the interface recedes). Running and
-  Training are **Operate** (tables, a map, a chart), a race page is **Read**.
+  Training are **Operate** (tables, a map, a chart), a race page and Code are **Read**.
 - **Inventory** (facts only this site has): photos he took during races, often from a mountain
   pass at an odd hour; each photo belongs to a race with a name, a date, a distance and a route
   shape; distances in hundreds of km and climbs in thousands of metres; the race pages built from
@@ -73,6 +73,12 @@ display serif, no mono labels as decoration.
   places to go as plain text links. The caption sits at the bottom end. On a phone the photo takes
   the top of the screen and the panel runs full width under it, so the photo is never covered by
   text it cannot fit.
+- **Code:** replaces the bare GitHub link. A few projects by category, each a row: name, one
+  sentence and its links at the start; a picture of it working (16:10, in `public/code/`, captioned
+  with what it shows), the problem it solves, what it is built with and how it is tested and
+  shipped at the end. A list to read down, not a card grid. The GitHub profile is linked
+  from the intro. Words live in `src/data/projects.json`, which the build also writes into
+  `dist/code/index.html` as plain HTML, so a shared link reads in full before the app loads.
 - **Other pages:** strata's `AppShell` is not used (five links do not need a sidebar). A slim
   header with the name and the same links; content on the palette's ground; the page's photo as a
   short band at the top of Running and of race pages that have one.

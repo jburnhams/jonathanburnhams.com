@@ -156,6 +156,7 @@ export function sitemap(races, slugs) {
     { loc: `${SITE}/` },
     { loc: `${SITE}/running/` },
     { loc: `${SITE}/training/` },
+    { loc: `${SITE}/code/` },
     ...races.map((a) => ({ loc: `${SITE}/running/${slugs[a.id]}/`, lastmod: localDate(a) })),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -169,9 +170,9 @@ export function homePage(template) {
   const links = [
     ['/running/', 'Running'],
     ['/training/', 'Training'],
+    ['/code/', 'Code'],
     ['https://www.strava.com/athletes/jburnhams', 'Strava'],
     ['https://www.youtube.com/@JonathanBurnhams', 'YouTube'],
-    ['https://github.com/jburnhams', 'GitHub'],
   ].map(([href, text]) => `<li><a href="${href}" class="type-heading">${text}</a></li>`).join('');
   const body = `<div class="dark"><main class="flex min-h-dvh flex-col justify-end gap-5 bg-ink p-4 text-ink-foreground md:p-8">`
     + `<h1 class="type-name text-balance">Jonathan Burnhams</h1>`
@@ -186,5 +187,27 @@ export function trainingPage(template) {
     description: 'Every training session recorded on my watch since 2018, by week, month and year: running, cycling, swimming and hiking.',
     path: '/training/',
     body: '',
+  });
+}
+
+// /code/ in full as plain HTML (src/data/projects.json, the words the app draws), so a link
+// shared with someone, a preview card and a crawler all read the projects before the app loads.
+export function codePage(template, data) {
+  const e = escapeHtml;
+  const project = (p) => [
+    `<article><h3>${e(p.name)}</h3>`,
+    `<p>${e(p.summary)}</p>`,
+    `<figure><img src="${e(p.image.src)}-800.webp" width="800" height="500" alt="${e(p.image.alt)}" loading="lazy" /><figcaption>${e(p.image.caption)}</figcaption></figure>`,
+    ...p.body.map((b) => `<p>${e(b)}</p>`),
+    `<p>Built with: ${e(p.built.join(', '))}. ${e(p.checked)}</p>`,
+    `<p>${p.links.map((l) => `<a href="${e(l.href)}">${e(l.label)}</a>`).join(' · ')}</p></article>`,
+  ].join('');
+  const sections = data.categories.map((c) => `<section><h2>${e(c.title)}</h2><p>${e(c.intro)}</p>${c.projects.map(project).join('')}</section>`);
+  const names = data.categories.flatMap((c) => c.projects.map((p) => p.name));
+  return renderPage(template, {
+    title: 'Code | Jonathan Burnhams',
+    description: `Software by Jonathan Burnhams: ${names.join(', ')}, with what each one solves and how it is built and tested.`,
+    path: '/code/',
+    body: `<main><h1>Code</h1><p>Software I have written and keep up. Everything else is on <a href="${e(data.github)}">GitHub</a>.</p>${sections.join('')}</main>`,
   });
 }
