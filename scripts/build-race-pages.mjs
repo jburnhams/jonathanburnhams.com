@@ -1,11 +1,11 @@
-// After vite build: plain links in the homepage's HTML, a static page per race (dist/running/<slug>/index.html), a crawlable
+// After vite build: plain links in the homepage's HTML, /projects/ as plain HTML, a static page per race (dist/running/<slug>/index.html), a crawlable
 // dist/running/index.html, dist/sitemap.xml and dist/race-pages.json (Strava id -> slug).
 // Data comes from the strava-sync API at build time, so the pages change only when the
 // site is rebuilt: redeploy after each Strava export import (see README).
 // If the API can't be reached the build still succeeds, just without race pages.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { ACTIVITIES_API, assignSlugs, homePage, raceList, racePage, runningIndexPage, sitemap, trainingPage } from './race-pages.mjs';
+import { ACTIVITIES_API, assignSlugs, homePage, projectsPage, raceList, racePage, runningIndexPage, sitemap, trainingPage } from './race-pages.mjs';
 
 const DIST = path.resolve('dist');
 
@@ -17,6 +17,9 @@ async function run() {
   await writeFile(path.join(DIST, 'index.html'), homePage(template));
   await mkdir(path.join(DIST, 'training'), { recursive: true });
   await writeFile(path.join(DIST, 'training', 'index.html'), trainingPage(template));
+  const projects = JSON.parse(await readFile(path.resolve('src/data/projects.json'), 'utf8'));
+  await mkdir(path.join(DIST, 'projects'), { recursive: true });
+  await writeFile(path.join(DIST, 'projects', 'index.html'), projectsPage(template, projects));
   await writeFile(path.join(DIST, '404.html'), template);
   let activities;
   try {

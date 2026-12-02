@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  assignSlugs, escapeHtml, homePage, jsonLd, trainingPage, raceList, racePage, runningIndexPage, scriptJson, sitemap, slugify, summary,
+  assignSlugs, escapeHtml, homePage, projectsPage, jsonLd, trainingPage, raceList, racePage, runningIndexPage, scriptJson, sitemap, slugify, summary,
 } from './race-pages.mjs';
 
 const TEMPLATE = `<!doctype html><html><head>
@@ -72,7 +72,7 @@ describe('race pages', () => {
     expect(index).toContain('<a href="/running/2026-b/">B</a>');
     expect(index).toContain('<link rel="canonical" href="https://www.jonathanburnhams.com/running/" />');
     const xml = sitemap(races, slugs);
-    expect(xml.match(/<url>/g)).toHaveLength(5);
+    expect(xml.match(/<url>/g)).toHaveLength(6);
     expect(xml).toContain('<url><loc>https://www.jonathanburnhams.com/running/2025-a/</loc><lastmod>2025-01-01</lastmod></url>');
   });
 
@@ -80,6 +80,8 @@ describe('race pages', () => {
     const html = homePage(TEMPLATE);
     expect(html).toContain('<a href="/running/" class="type-heading">Running</a>');
     expect(html).toContain('<a href="/training/" class="type-heading">Training</a>');
+    expect(html).toContain('<a href="/projects/" class="type-heading">Projects</a>');
+    expect(html).not.toContain('https://github.com/jburnhams');
     expect(html).toContain('<h1 class="type-name text-balance">Jonathan Burnhams</h1>');
     expect(html).toContain('<title>Jonathan Burnhams</title>'); // head unchanged
     expect(html.match(/id="root"/g)).toHaveLength(1);
@@ -90,5 +92,20 @@ describe('race pages', () => {
     expect(html).toContain('<title>Training | Jonathan Burnhams</title>');
     expect(html).toContain('<link rel="canonical" href="https://www.jonathanburnhams.com/training/" />');
     expect(html).toContain('<div id="root"></div>');
+  });
+
+  it('writes /projects/ in full as plain HTML, escaped, with the GitHub profile', () => {
+    const data = {
+      github: 'https://github.com/someone',
+      categories: [{ id: 'oss', title: 'Open source', intro: 'Libraries.', projects: [
+        { name: 'lib', summary: 'Does <things>.', body: ['Why.'], built: ['TypeScript'], checked: 'Tests.', links: [{ label: 'Source', href: 'https://github.com/someone/lib' }] },
+      ] }],
+    };
+    const html = projectsPage(TEMPLATE, data);
+    expect(html).toContain('<title>Projects | Jonathan Burnhams</title>');
+    expect(html).toContain('<link rel="canonical" href="https://www.jonathanburnhams.com/projects/" />');
+    expect(html).toContain('<h3>lib</h3><p>Does &lt;things&gt;.</p>');
+    expect(html).toContain('<a href="https://github.com/someone/lib">Source</a>');
+    expect(html).toContain('<a href="https://github.com/someone">GitHub</a>');
   });
 });
