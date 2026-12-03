@@ -105,8 +105,9 @@ export default function Code() {
     <>
       <PlainBand title="Code">
         <p>
-          Software I have written and keep up, starting with the libraries. Everything else is
-          on <OutLink href={GITHUB}>GitHub</OutLink>.
+          Software I've built and maintain, all of it written with AI coding agents (agentic
+          coding). The libraries are listed first, and everything else is on{' '}
+          <OutLink href={GITHUB}>GitHub</OutLink>.
         </p>
         <nav aria-label="Sections" className="mt-2">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
