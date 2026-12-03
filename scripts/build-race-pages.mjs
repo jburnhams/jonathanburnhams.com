@@ -14,7 +14,7 @@ async function run() {
   // Plain links on the homepage (independent of the API), after reading the empty template.
   // Every route then has its own file, so 404.html (the plain app shell) can serve everything
   // else: a real 404 status, with the app's own "not found" view.
-  await writeFile(path.join(DIST, 'index.html'), homePage(template));
+  await writeFile(path.join(DIST, 'index.html'), homePage(template, JSON.parse(await readFile(path.resolve('src/data/site.json'), 'utf8'))));
   await mkdir(path.join(DIST, 'training'), { recursive: true });
   await writeFile(path.join(DIST, 'training', 'index.html'), trainingPage(template));
   const projects = JSON.parse(await readFile(path.resolve('src/data/projects.json'), 'utf8'));

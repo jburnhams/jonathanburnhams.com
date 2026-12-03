@@ -8,14 +8,13 @@ import { Link } from 'react-router';
 import { backgrounds, rememberPhoto, usePhotoPalette, visitOrder, type Background } from '../backgrounds';
 import { Backdrop } from '../components/home/Backdrop';
 import { PhotoCaption, placeClass } from '../components/home/PhotoCaption';
+import site from '../data/site.json';
 import BuildTimestampBadge from '../components/BuildTimestampBadge/BuildTimestampBadge';
 
 declare global {
   // Chosen by the inline script in <head> (scripts/backgrounds/first-photo.mjs), which has already asked for it
   interface Window { __FIRST_PHOTO__?: string }
 }
-
-export const INTRO = "Hi, I'm an ultramarathon runner and software developer. This site is where I share both. Under Running you'll find my races, and Training has my log from my watch. Code covers open source libraries, projects and fun stuff, and there are links to my Strava and YouTube. All built in my own time.";
 
 const PLACES: { label: string; to?: string; href?: string }[] = [
   { label: 'Running', to: '/running' },
@@ -47,12 +46,12 @@ const Home = ({ order: given }: { order?: Background[] }) => {
     // The panel is in the photo palette's dark scheme whatever the device's, because it is always
     // a deep tone of the photo: `dark` here makes strata's controls inside it use their dark roles.
     <div className="dark">
-      <main data-photo={photo?.id} className="relative flex min-h-dvh flex-col bg-ink text-ink-foreground md:block">
+      <main data-photo={photo?.id} className="relative flex min-h-dvh flex-col bg-ink text-ink-foreground">
         {photo && <Backdrop photo={photo} className="photo-band relative shrink-0 md:absolute md:inset-0 md:h-auto" />}
-        <div className="relative flex flex-1 flex-col justify-end gap-4 p-4 md:absolute md:inset-x-0 md:bottom-0 md:flex-row md:items-end md:justify-between md:p-8">
+        <div className="relative flex flex-1 flex-col justify-end gap-4 p-4 md:flex-row md:items-end md:justify-between md:p-8">
           <section aria-labelledby="name" className="grid gap-5 rounded-surface bg-ink md:w-fit md:p-8">
             <h1 id="name" className="type-name md:w-min">Jonathan Burnhams</h1>
-            <p className="type-body max-w-[42ch] text-ink-foreground/80">{INTRO}</p>
+            <p className="type-body max-w-[42ch] text-ink-foreground/80">{site.intro}</p>
             <nav aria-label="Elsewhere">
               <ul className="flex flex-wrap gap-x-6 gap-y-2">
                 {PLACES.map(p => (

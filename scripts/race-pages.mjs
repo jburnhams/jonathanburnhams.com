@@ -166,7 +166,7 @@ export function sitemap(races, slugs) {
 
 // The homepage's static HTML: his name and the plain links, in the same markup and classes as
 // src/pages/Home.tsx, so the page reads the same before the app (and the photo) arrive.
-export function homePage(template) {
+export function homePage(template, site) {
   const links = [
     ['/running/', 'Running'],
     ['/training/', 'Training'],
@@ -176,6 +176,7 @@ export function homePage(template) {
   ].map(([href, text]) => `<li><a href="${href}" class="type-heading">${text}</a></li>`).join('');
   const body = `<div class="dark"><main class="flex min-h-dvh flex-col justify-end gap-5 bg-ink p-4 text-ink-foreground md:p-8">`
     + `<h1 class="type-name text-balance">Jonathan Burnhams</h1>`
+    + `<p class="type-body max-w-[42ch]">${escapeHtml(site.intro)}</p>`
     + `<nav aria-label="Elsewhere"><ul class="flex flex-wrap gap-x-6 gap-y-2">${links}</ul></nav></main></div>`;
   return template.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
 }
