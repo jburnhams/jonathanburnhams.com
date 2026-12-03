@@ -51,7 +51,7 @@ describe('Code page', () => {
     renderWithStrata(<Code />)
     const fun = screen.getByRole('region', { name: 'Fun' })
     const quake = within(fun).getByRole('article', { name: 'quake2ts' })
-    expect(within(quake).getByText(/rather than compiling the C/)).toBeInTheDocument()
+    expect(within(quake).getByText(/rewrote by hand in TypeScript/)).toBeInTheDocument()
     expect(within(quake).getByRole('link', { name: 'quake2ts: Site and labs' })).toHaveAttribute('href', 'https://quake2.jonathanburnhams.com/')
     expect(document.querySelector('iframe')).toBeNull()
     await user.click(within(quake).getByRole('button', { name: 'Play it here' }))

@@ -108,6 +108,7 @@ crossfade when the photo changes (250 ms, opacity only). Nothing loops, nothing 
 - Don't add a hero badge, gradient text, emoji icons, arrow glyphs on links or invented stats.
   The one greeting is the homepage intro under the name ("Hi, I'm…", chosen by Jonathan).
 - Prose (homepage intro, Code page intros and descriptions, Training intro) is semi-informal and
-  first person, drafted with strata-voice's writer in its Social post mode from the facts, then
-  checked so it says nothing the facts do not. Copy says what is there: "Running", "Training", "Another photo".
+  first person, written by strata-voice's writer (Social post mode) from a short list of the
+  essential facts, not from older prose, with the purpose given (show what was built without
+  overselling it), then checked so it says nothing the facts do not. Copy says what is there: "Running", "Training", "Another photo".
 - Don't hand-edit `src/backgrounds/*`; change `backgrounds/selection.json` and rebuild.
