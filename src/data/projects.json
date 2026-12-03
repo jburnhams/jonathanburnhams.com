@@ -8,10 +8,11 @@
       "projects": [
         {
           "name": "strata-react",
-          "summary": "strata-react is a React and Tailwind framework I made for building app screens like dashboards, tables and forms.",
+          "summary": "A React and Tailwind framework for building app screens such as dashboards, tables and forms.",
           "body": [
-            "The main idea is that loading, empty and error states are required by the types, so you can't forget to handle them. Accessibility (keyboard, focus and screen readers) comes from React Aria. Only the theme's own colours and sizes exist, so apps built with it stay consistent.",
-            "The design rules are based on research I wrote up, which is public. This website is built with it."
+            "The main idea is that loading, empty and error states are required by the types, so you can't forget to handle them. Accessibility (keyboard use, focus and screen readers) comes from React Aria.",
+            "Only the theme's own colours and sizes exist, so apps built with it stay consistent. The design rules are based on research I wrote up, which is public.",
+            "This website is built with it."
           ],
           "built": [
             "React 19",
@@ -48,10 +49,10 @@
         },
         {
           "name": "strata-python",
-          "summary": "strata-python is the shared server code I use across my Python apps, so each one doesn't need its own copy.",
+          "summary": "strata-python is the shared server code for my Python apps, so each app doesn't have to carry its own copy.",
           "body": [
-            "It covers settings, a FastAPI server with the standard health and system routes, and command-line tools. It also handles background jobs with retries, and pipelines that only redo the steps that have changed.",
-            "It's designed to pair with strata-react, so the Python server and the React screens fit together."
+            "It covers settings, a FastAPI server with the standard health and system routes, and command-line tools. There's also support for background jobs with retries, and for pipelines that only redo the steps that have changed.",
+            "It pairs with strata-react, so the Python server and the React screens fit together."
           ],
           "built": [
             "Python 3.11+",
@@ -78,10 +79,11 @@
         },
         {
           "name": "image-stitch",
-          "summary": "image-stitch is a library for joining lots of images together into one big image, in Node or the browser.",
+          "summary": "image-stitch joins lots of images together into one big image, in Node or in the browser.",
           "body": [
-            "Browsers limit the size of a canvas and tend to run out of memory with very large images, so rather than building the whole thing at once it streams the output a strip at a time.",
-            "You can lay the images out as a grid, in rows, as a masonry layout, or place them freely wherever you want. For JPEG output I'm using my own WebAssembly build of a Rust JPEG encoder."
+            "Browsers limit how big a canvas can be and tend to run out of memory with very large images, so rather than drawing everything at once it streams the output a strip at a time.",
+            "It can lay the images out as a grid, in rows, as a masonry layout, or placed freely wherever you want them.",
+            "For JPEG output it uses my own WebAssembly build of a Rust JPEG encoder."
           ],
           "built": [
             "TypeScript",
@@ -113,7 +115,7 @@
           "name": "leaflet-node",
           "summary": "leaflet-node runs the Leaflet map library in Node.js, without needing a browser.",
           "body": [
-            "The point is that the same map code can draw a PNG on a server or be tested, rather than only working in a web page. Existing Leaflet code works unchanged, so you don't need to rewrite anything to use it.",
+            "This means the same map code can draw a PNG on a server, or be run as part of a test. Existing Leaflet code works unchanged, so there's nothing to rewrite to use it.",
             "I use it myself to test the route map in strata-react."
           ],
           "built": [
@@ -144,10 +146,10 @@
         },
         {
           "name": "rom-scout",
-          "summary": "rom-scout is a small library that identifies a retro game file from its hash.",
+          "summary": "rom-scout is for identifying retro game files and playing them in the browser.",
           "body": [
-            "Give it a ROM and it works out what the game is, then looks up its title, platform and box art.",
-            "It can also play the game in the browser using an emulator. Saves are kept in the browser. The identification and lookup work in both Node and the browser."
+            "Give it a ROM file and it works out which game it is from the file's hash. It then looks up the title, the platform and the box art for that game.",
+            "It can also play the game in the browser using an emulator, and any saves are kept in the browser. It works in Node and the browser."
           ],
           "built": [
             "TypeScript",
@@ -184,9 +186,9 @@
       "projects": [
         {
           "name": "strata-stills",
-          "summary": "strata-stills is a tool that develops my RAW photos automatically.",
+          "summary": "strata-stills develops my RAW photos automatically.",
           "body": [
-            "It learns how I like photos to look from my past Lightroom edits, about 21,000 of them, and applies that style to new shoots. I tested it on shoots it had never seen, and it roughly halves the error compared with a neutral develop.",
+            "It learns how I like photos to look from my past Lightroom edits, about 21,000 of them. I tested it on shoots it had never seen, and it roughly halves the error compared with a neutral develop.",
             "The project's site shows what didn't work as well as what did."
           ],
           "built": [
@@ -222,10 +224,10 @@
       "projects": [
         {
           "name": "quake2ts",
-          "summary": "quake2ts is a version of Quake 2 that I rewrote by hand in TypeScript.",
+          "summary": "Quake 2 ported to TypeScript, built using AI coding agents.",
           "body": [
-            "It isn't compiled from the original C. I ported it a piece at a time from id Software's source, covering the file formats, physics, monsters, networking and both WebGL and WebGPU renderers. Each piece is tested against the original C code.",
-            "You can play the first level on this page. The project's site also has interactive labs that take each part apart."
+            "It's a real reimplementation rather than the original C compiled to run in the browser. I ported it a piece at a time from id Software's source: file formats, physics, monsters, networking, and renderers for both WebGL and WebGPU. Each piece is tested against the original C code.",
+            "You can play the first level on this page. The quake2ts site also has interactive labs that take each part apart."
           ],
           "built": [
             "TypeScript",

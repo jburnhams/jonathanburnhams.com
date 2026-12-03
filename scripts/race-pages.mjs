@@ -209,6 +209,6 @@ export function codePage(template, data) {
     title: 'Code | Jonathan Burnhams',
     description: `Software by Jonathan Burnhams: ${names.join(', ')}, with what each one solves and how it is built and tested.`,
     path: '/code/',
-    body: `<main><h1>Code</h1><p>Software I have written and keep up. Everything else is on <a href="${e(data.github)}">GitHub</a>.</p><nav aria-label="Sections"><ul>${data.categories.map((c) => `<li><a href="#${e(c.id)}">${e(c.title)}</a></li>`).join('')}</ul></nav>${sections.join('')}</main>`,
+    body: `<main><h1>Code</h1><p>Software I&#39;ve built and maintain, all of it written with AI coding agents (agentic coding). The libraries are listed first, and everything else is on <a href="${e(data.github)}">GitHub</a>.</p><nav aria-label="Sections"><ul>${data.categories.map((c) => `<li><a href="#${e(c.id)}">${e(c.title)}</a></li>`).join('')}</ul></nav>${sections.join('')}</main>`,
   });
 }
