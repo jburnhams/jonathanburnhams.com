@@ -222,10 +222,10 @@
       "projects": [
         {
           "name": "quake2ts",
-          "summary": "quake2ts is a version of Quake 2 that I rewrote by hand in TypeScript.",
+          "summary": "Quake 2 ported to TypeScript, built using AI coding agents.",
           "body": [
-            "It isn't compiled from the original C. I ported it a piece at a time from id Software's source, covering the file formats, physics, monsters, networking and both WebGL and WebGPU renderers. Each piece is tested against the original C code.",
-            "You can play the first level on this page. The project's site also has interactive labs that take each part apart."
+            "It's a real reimplementation rather than the original C compiled to run in the browser. I ported it a piece at a time from id Software's source: the file formats, physics, monsters, networking, and both WebGL and WebGPU renderers.",
+            "Each piece is tested against the original C code. You can play the first level on this page, and the project's site has interactive labs that take each part apart."
           ],
           "built": [
             "TypeScript",
