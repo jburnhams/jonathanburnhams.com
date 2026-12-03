@@ -108,11 +108,18 @@ export default function Code() {
           Software I have written and keep up, starting with the libraries. Everything else is
           on <OutLink href={GITHUB}>GitHub</OutLink>.
         </p>
+        <nav aria-label="Sections" className="mt-2">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {categories.map(c => (
+              <li key={c.id}><OutLink href={`#${c.id}`}>{c.title}</OutLink></li>
+            ))}
+          </ul>
+        </nav>
       </PlainBand>
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-8 md:px-8">
         {categories.map(c => (
           <section key={c.id} aria-labelledby={c.id} className="grid gap-2">
-            <h2 id={c.id} className="type-title">{c.title}</h2>
+            <h2 id={c.id} className="type-title scroll-mt-6">{c.title}</h2>
             <p className="type-body text-muted-foreground">{c.intro}</p>
             <div className="divide-y divide-border border-t border-border">
               {c.projects.map(p => <ProjectRow key={p.name} project={p} />)}
