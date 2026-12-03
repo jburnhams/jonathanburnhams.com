@@ -73,7 +73,7 @@ display serif, no mono labels as decoration.
   places to go as plain text links. The caption sits at the bottom end. On a phone the photo takes
   the top of the screen and the panel runs full width under it, so the photo is never covered by
   text it cannot fit.
-- **Code:** replaces the bare GitHub link. A few projects by category, each a row: name, one
+- **Code:** replaces the bare GitHub link. A few projects by category (Open source, Projects, Fun), each a row: name, one
   sentence and its links at the start; a picture of it working (16:10, in `public/code/`, captioned
   with what it shows), the problem it solves, what it is built with and how it is tested and
   shipped at the end. A list to read down, not a card grid. A project that runs in the browser

@@ -178,6 +178,44 @@
       ]
     },
     {
+      "id": "projects",
+      "title": "Projects",
+      "intro": "Longer pieces of work, each with a public site that shows what was tried and measured.",
+      "projects": [
+        {
+          "name": "strata-stills",
+          "summary": "Develops RAW photos automatically and learns how I like them to look from years of my own Lightroom edits.",
+          "body": [
+            "Every photo I have edited by hand in Lightroom is a record of my taste. strata-stills develops the RAW file itself (demosaic, white balance, lens correction, sharpening), then learns my edits from 21,367 RAW and Lightroom pairs across 445 shoots, split by shoot so that it is tested on days it has never seen.",
+            "On 2,829 held-out photos a ResNet-18 with measured features cut the lightness error of the neutral develop from 12.28 to 6.02. The site shows the failures and the negative results beside the wins (vision tags and choosing a look per photo added nothing measurable), and its RAW development is compared with darktable and RawTherapee on the same frames."
+          ],
+          "built": [
+            "Python",
+            "PyTorch (CUDA, Apple silicon or CPU)",
+            "rawpy (LibRaw) and OpenCV",
+            "XGBoost",
+            "strata-python and strata-react"
+          ],
+          "checked": "Unit, integration and database tests in CI with coverage gates, typed with pyright and ty; the GPU code is tested against the CPU code it must match. Every claim on the site links to the experiment log it comes from.",
+          "image": {
+            "src": "/code/strata-stills",
+            "alt": "A park fountain split down the middle: cool and flat on the left, warm evening greens on the right",
+            "caption": "One of my photos developed neutrally (left) and with the learned look (right), in the swipe comparison on strata-stills' site."
+          },
+          "links": [
+            {
+              "label": "Source",
+              "href": "https://github.com/jburnhams/strata-stills"
+            },
+            {
+              "label": "Site and experiments",
+              "href": "https://jburnhams.github.io/strata-stills/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "fun",
       "title": "Fun",
       "intro": "Things I build because I want to see them work.",
