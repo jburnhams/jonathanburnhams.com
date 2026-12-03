@@ -162,7 +162,7 @@ const Training = ({ today = new Date().toISOString().slice(0, 10) }: { today?: s
   };
 
   usePhotoPalette(sessionPhoto());
-  const intro = 'Every session recorded on my watch since 2018, by day and sport. Published a week late, without routes, times or places.';
+  const intro = "Every training session recorded by my watch since 2018, shown by day and sport. It's published a week late and doesn't include any routes, times or places, just what I did and when.";
 
   if (error) {
     return (

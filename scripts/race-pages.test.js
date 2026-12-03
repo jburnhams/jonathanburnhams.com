@@ -77,12 +77,13 @@ describe('race pages', () => {
   });
 
   it('puts plain links to /running/ and /training in the homepage HTML, matching the Hero markup', () => {
-    const html = homePage(TEMPLATE);
+    const html = homePage(TEMPLATE, { intro: "Hi, I'm a runner & developer." });
     expect(html).toContain('<a href="/running/" class="type-heading">Running</a>');
     expect(html).toContain('<a href="/training/" class="type-heading">Training</a>');
     expect(html).toContain('<a href="/code/" class="type-heading">Code</a>');
     expect(html).not.toContain('https://github.com/jburnhams');
     expect(html).toContain('<h1 class="type-name text-balance">Jonathan Burnhams</h1>');
+    expect(html).toContain('<p class="type-body max-w-[42ch]">Hi, I&#39;m a runner &amp; developer.</p>');
     expect(html).toContain('<title>Jonathan Burnhams</title>'); // head unchanged
     expect(html.match(/id="root"/g)).toHaveLength(1);
   });

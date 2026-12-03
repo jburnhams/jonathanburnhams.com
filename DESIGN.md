@@ -69,7 +69,7 @@ display serif, no mono labels as decoration.
 ## Layout
 
 - **Homepage:** the photo fills the window (`object-fit: cover`, with a focus point chosen per
-  photo so the subject is not cropped). The ink panel sits at the bottom start: name, then the five
+  photo so the subject is not cropped). The ink panel sits at the bottom start: name, a short intro, then the five
   places to go as plain text links. The caption sits at the bottom end. On a phone the photo takes
   the top of the screen and the panel runs full width under it, so the photo is never covered by
   text it cannot fit.
@@ -105,6 +105,10 @@ crossfade when the photo changes (250 ms, opacity only). Nothing loops, nothing 
 ## Do / don't
 
 - Do let the photo lead; one panel, one caption.
-- Don't add a hero badge, gradient text, emoji icons, arrow glyphs on links, a "Hi, I'm" greeting
-  or invented stats. Copy says what is there: "Running", "Training", "Another photo".
+- Don't add a hero badge, gradient text, emoji icons, arrow glyphs on links or invented stats.
+  The one greeting is the homepage intro under the name ("Hi, I'm…", chosen by Jonathan).
+- Prose (homepage intro, Code page intros and descriptions, Training intro) is semi-informal and
+  first person, written by strata-voice's writer (Social post mode) from a short list of the
+  essential facts, not from older prose, with the purpose given (show what was built without
+  overselling it), then checked so it says nothing the facts do not. Copy says what is there: "Running", "Training", "Another photo".
 - Don't hand-edit `src/backgrounds/*`; change `backgrounds/selection.json` and rebuild.
