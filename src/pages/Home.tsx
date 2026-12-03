@@ -1,6 +1,6 @@
 // The homepage (Experience mode, DESIGN.md). One job: say who this is and send the visitor to the
 // races, training, films or code. A photo from one of his races fills the window and sets the
-// colours of everything on it; his name and the five places to go sit on one solid panel made
+// colours of everything on it; his name, a short intro in his own words and the five places to go sit on one solid panel made
 // from the photo's main colour; the photo's caption (which race, when, its route) is the only
 // other text, and "Another photo" changes the photo and with it the colours.
 import { useEffect, useMemo, useState } from 'react';
@@ -14,6 +14,8 @@ declare global {
   // Chosen by the inline script in <head> (scripts/backgrounds/first-photo.mjs), which has already asked for it
   interface Window { __FIRST_PHOTO__?: string }
 }
+
+export const INTRO = "Hi, I'm an ultramarathon runner and software developer. This site is where I share both. Under Running you'll find my races, and Training has my log from my watch. Code covers open source libraries, projects and fun stuff, and there are links to my Strava and YouTube. All built in my own time.";
 
 const PLACES: { label: string; to?: string; href?: string }[] = [
   { label: 'Running', to: '/running' },
@@ -50,6 +52,7 @@ const Home = ({ order: given }: { order?: Background[] }) => {
         <div className="relative flex flex-1 flex-col justify-end gap-4 p-4 md:absolute md:inset-x-0 md:bottom-0 md:flex-row md:items-end md:justify-between md:p-8">
           <section aria-labelledby="name" className="grid gap-5 rounded-surface bg-ink md:w-fit md:p-8">
             <h1 id="name" className="type-name md:w-min">Jonathan Burnhams</h1>
+            <p className="type-body max-w-[42ch] text-ink-foreground/80">{INTRO}</p>
             <nav aria-label="Elsewhere">
               <ul className="flex flex-wrap gap-x-6 gap-y-2">
                 {PLACES.map(p => (

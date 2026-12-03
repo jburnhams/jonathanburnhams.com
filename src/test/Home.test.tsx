@@ -19,6 +19,7 @@ describe('Homepage', () => {
   it('says who this is and where to go, on the photo', () => {
     renderWithStrata(<Home order={[capeWrath, tor]} />)
     expect(screen.getByRole('heading', { level: 1, name: 'Jonathan Burnhams' })).toBeInTheDocument()
+    expect(screen.getByText(/ultramarathon runner and software developer/)).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Elsewhere' })
     expect([...nav.querySelectorAll('a')].map(a => a.textContent)).toEqual(['Running', 'Training', 'Code', 'Strava', 'YouTube'])
     expect(screen.getByRole('img', { name: 'A photo from Cape Wrath Ultra 2022' })).toBeInTheDocument()

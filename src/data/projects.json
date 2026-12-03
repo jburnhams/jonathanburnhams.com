@@ -4,14 +4,14 @@
     {
       "id": "open-source",
       "title": "Open source libraries",
-      "intro": "Libraries I have published to npm and PyPI under the MIT licence.",
+      "intro": "Libraries I've published to npm and PyPI under the MIT licence.",
       "projects": [
         {
           "name": "strata-react",
-          "summary": "A React and Tailwind framework for product screens (dashboards, tables, forms) where loading, empty and error states are part of the design, not an afterthought.",
+          "summary": "My React and Tailwind framework for product screens, where loading, empty and error states are built into the types so they can't be forgotten, and styling stays within the theme.",
           "body": [
-            "Most interface bugs are a state nobody drew: the table with no rows, the button pressed twice, the error that says \"Something went wrong\". In strata-react those states are in the types, so a data view does not compile without its loading skeleton and its empty state, and a button that waits on the server needs the word it shows when it is done.",
-            "Keyboard, focus and screen-reader behaviour come from React Aria. Styling is Tailwind v4 with the stock palette removed, so only the theme's named colours and sizes exist and an app cannot drift off them. Every rule traces back to written research on what makes an interface good, which is public too. This site is built on it."
+            "Most interface bugs I run into are a state nobody designed: the table with no rows, the button pressed twice, the error that just says \"Something went wrong\". Loading, empty and error states tend to get bolted on at the end, if at all, so I wanted a framework where they are part of the design from the start.",
+            "In strata-react those states are in the types, so a data view won't compile without its loading skeleton and empty state. Accessibility comes from React Aria, and Tailwind v4 has the stock palette removed so an app can't drift off the theme. Every rule traces back to written research, which is public too. This site is built on it."
           ],
           "built": [
             "React 19",
@@ -48,10 +48,10 @@
         },
         {
           "name": "strata-python",
-          "summary": "The shared server half of my Python apps: settings, a FastAPI app with health and system routes, command-line tools, background jobs and resumable pipelines, written once instead of copied into each app.",
+          "summary": "The shared server half of my Python apps, written once instead of copied into each: settings, a FastAPI server, command-line tools, background jobs and resumable pipelines, all built to pair with strata-react.",
           "body": [
-            "Each of my Python web apps (a FastAPI server and a command line) used to carry its own drifting copy of the same plumbing. strata-python holds it once: settings in one file with environment overrides and validation, a server that answers health, settings and system routes in the same shape everywhere, a doctor command that says what is missing, a polite HTTP client that keeps to other people's rate limits, and atomic file writes.",
-            "For work that outlives a request it has a durable job queue with retries, dedupe and crash recovery, and pipelines of versioned stages that cache each step, so a re-run does only what changed and waits at a person's approval. It writes its OpenAPI schema for strata-react's type generator and serves the system route strata-react's system panel draws, so a Python server and a React screen are built as one."
+            "Each of my Python web apps, a FastAPI server plus a command line, used to carry its own copy of the same plumbing, and those copies slowly drifted apart. strata-python holds that shared code once.",
+            "It covers settings with environment overrides and validation, a server that answers the same system routes in the same shape everywhere, and a doctor command that tells you what is missing. For longer work there is a durable job queue with retries and crash recovery, plus cached pipelines so a re-run only does what changed. It also pairs with strata-react, so the server and the screen are built as one."
           ],
           "built": [
             "Python 3.11+",
@@ -78,10 +78,10 @@
         },
         {
           "name": "image-stitch",
-          "summary": "Joins many images into one, in Node or the browser, without a canvas and without holding the whole picture in memory.",
+          "summary": "I wrote image-stitch to join many images into one, in Node or the browser, by streaming a band of rows at a time, so huge contact sheets and panoramas don't hit canvas or memory limits.",
           "body": [
-            "Browsers cap how big a canvas can be, and decoding every photo at once runs out of memory, so a contact sheet or a long panorama fails just when it gets big enough to be useful. image-stitch reads and writes as a stream instead, a band of rows at a time.",
-            "PNG, JPEG and HEIC go in; PNG or JPEG comes out, laid out as a grid, as rows that wrap at a width, as masonry columns, or with images placed freely and blended through their transparency. JPEG output uses my WebAssembly build of a Rust encoder that works strip by strip."
+            "Stitching lots of images together sounds easy until the result gets big. Browsers limit how large a canvas can be, and decoding every photo at once runs out of memory, so a contact sheet or a long panorama fails just when it becomes useful. I wanted something that didn't have that ceiling, and that works the same in Node and in the browser.",
+            "So image-stitch doesn't use a canvas at all. It reads and writes as a stream, handling a band of rows at a time, so the whole picture is never held in memory. The images can be arranged in a grid, in wrapping rows, in masonry columns or placed freely and blended through their transparency. For JPEG output I use my own WebAssembly build of a Rust encoder that works strip by strip."
           ],
           "built": [
             "TypeScript",
@@ -111,10 +111,10 @@
         },
         {
           "name": "leaflet-node",
-          "summary": "The Leaflet map library in Node.js, so the same map code that runs in a page can draw a PNG on a server or run in a test.",
+          "summary": "leaflet-node lets you run the Leaflet map library in Node.js, so the same map code that works in a page can draw images on a server or run in tests, with no changes needed.",
           "body": [
-            "Leaflet assumes a browser, so drawing a map image on a server usually means starting a headless one. leaflet-node gives Leaflet a simulated window and a native canvas instead, adds toBuffer and saveImage, and leaves the rest of the API exactly as Leaflet's, so existing map code needs no changes.",
-            "strata-react's route map is tested with it: the map's layers are drawn to pixels in Node and checked against the route's geometry, something a browser-free test could not see before."
+            "Leaflet assumes it is running in a browser, so drawing a map image on a server usually means starting up a headless one, which is slow and awkward. I wanted the same map code that runs in a page to also produce a PNG on a server, or be checked in a test, without any of that.",
+            "leaflet-node gives Leaflet a simulated window and a native canvas instead, and adds toBuffer and saveImage so you can get the result out. The rest of the API is exactly Leaflet's, so existing map code needs no changes. I use it to test the route map in strata-react, drawing the layers to pixels in Node and checking them against the route's geometry."
           ],
           "built": [
             "TypeScript",
@@ -144,10 +144,10 @@
         },
         {
           "name": "rom-scout",
-          "summary": "Identifies a retro game file from its hash, fetches its title and artwork, and plays it in the browser.",
+          "summary": "I made rom-scout to identify a retro game file from its hash, fetch its title and box art, and then play it right in the browser, with saves kept locally.",
           "body": [
-            "It hashes a ROM or a zip of one (CRC32, MD5 and SHA-1), looks it up on a Hasheous server for its title, platform and box art, and starts it in the page through EmulatorJS, with saves kept in the browser.",
-            "The same code runs in Node and the browser: it uses Web Crypto where it exists, so no Node modules end up in a browser bundle."
+            "I wanted to point at an old game file and straight away see what it is, with the right title and box art, and then just play it.",
+            "It works by hashing the file, whether a ROM or a zip containing one, and looking that up on a Hasheous server to get the title, platform and artwork. It then starts the game in the page using EmulatorJS, with saves kept in the browser. The same code runs in Node and the browser, using Web Crypto where it's available so no Node modules end up in a browser bundle."
           ],
           "built": [
             "TypeScript",
@@ -180,14 +180,14 @@
     {
       "id": "projects",
       "title": "Projects",
-      "intro": "Longer pieces of work, each with a public site that shows what was tried and measured.",
+      "intro": "Longer pieces of work, each with its own public site showing what I tried and measured.",
       "projects": [
         {
           "name": "strata-stills",
-          "summary": "Develops RAW photos automatically and learns how I like them to look from years of my own Lightroom edits.",
+          "summary": "strata-stills develops my RAW photos automatically and learns how I like them to look from years of my own Lightroom edits.",
           "body": [
-            "Every photo I have edited by hand in Lightroom is a record of my taste. strata-stills develops the RAW file itself (demosaic, white balance, lens correction, sharpening), then learns my edits from 21,367 RAW and Lightroom pairs across 445 shoots, split by shoot so that it is tested on days it has never seen.",
-            "On 2,829 held-out photos a ResNet-18 with measured features cut the lightness error of the neutral develop from 12.28 to 6.02. The site shows the failures and the negative results beside the wins (vision tags and choosing a look per photo added nothing measurable), and its RAW development is compared with darktable and RawTherapee on the same frames."
+            "Every photo I've edited by hand in Lightroom is a record of my taste. I wanted to put that to use, so a new shoot's first develop already looks the way I'd have made it.",
+            "So strata-stills develops the RAW file itself, then learns from my past Lightroom edits to adjust it. I tested it only on shoots it had never seen, and it roughly halved the lightness error compared with a neutral develop. The site also shows the failures and the ideas that didn't help, not just the wins."
           ],
           "built": [
             "Python",
@@ -218,14 +218,14 @@
     {
       "id": "fun",
       "title": "Fun",
-      "intro": "Things I build because I want to see them work.",
+      "intro": "Things I build just because I want to see them work.",
       "projects": [
         {
           "name": "quake2ts",
-          "summary": "Quake 2 rewritten by hand in TypeScript: id Software's engine and game reimplemented, not compiled to WebAssembly or transpiled from C. You can play its first level here.",
+          "summary": "I rewrote Quake 2 by hand in TypeScript, porting id's engine and game piece by piece rather than compiling the C, and checked each piece against the original.",
           "body": [
-            "quake2ts ports the Quake 2 engine and game from id's C source one piece at a time: the file formats, the map's collision, player movement, the game's entities and monsters, the client and server, and a renderer with WebGL and WebGPU back ends. Each piece comes out as a library that works on its own.",
-            "Every piece is checked against the original. Differential tests run the port beside id's unmodified C, collision is compared trace by trace with the C code's own, the two renderers agree to within a fraction of a percent, and a browser test walks demo1 from the start to the exit. Its site has labs that take each system apart: movement, traces, lighting, visibility, network lag and the monsters' AI."
+            "Quake 2 in the browser usually means the original C compiled to WebAssembly. I wanted it as real TypeScript instead, reimplemented by hand so every part can be read and reused.",
+            "I ported it by hand from id's C source, one piece at a time, and each piece comes out as a library that works on its own. To keep it honest, everything is tested against the original: I run the port alongside id's unmodified C and compare the results, and a browser test plays through the first level. The site also has labs that take each system apart."
           ],
           "built": [
             "TypeScript",
