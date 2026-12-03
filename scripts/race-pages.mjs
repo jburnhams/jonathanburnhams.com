@@ -202,12 +202,12 @@ export function codePage(template, data) {
     `<p>Built with: ${e(p.built.join(', '))}. ${e(p.checked)}</p>`,
     `<p>${p.links.map((l) => `<a href="${e(l.href)}">${e(l.label)}</a>`).join(' · ')}${p.play ? ` · <a href="${e(p.play.src)}">Play</a>` : ''}</p></article>`,
   ].join('');
-  const sections = data.categories.map((c) => `<section><h2>${e(c.title)}</h2><p>${e(c.intro)}</p>${c.projects.map(project).join('')}</section>`);
+  const sections = data.categories.map((c) => `<section><h2 id="${e(c.id)}">${e(c.title)}</h2><p>${e(c.intro)}</p>${c.projects.map(project).join('')}</section>`);
   const names = data.categories.flatMap((c) => c.projects.map((p) => p.name));
   return renderPage(template, {
     title: 'Code | Jonathan Burnhams',
     description: `Software by Jonathan Burnhams: ${names.join(', ')}, with what each one solves and how it is built and tested.`,
     path: '/code/',
-    body: `<main><h1>Code</h1><p>Software I have written and keep up. Everything else is on <a href="${e(data.github)}">GitHub</a>.</p>${sections.join('')}</main>`,
+    body: `<main><h1>Code</h1><p>Software I have written and keep up. Everything else is on <a href="${e(data.github)}">GitHub</a>.</p><nav aria-label="Sections"><ul>${data.categories.map((c) => `<li><a href="#${e(c.id)}">${e(c.title)}</a></li>`).join('')}</ul></nav>${sections.join('')}</main>`,
   });
 }

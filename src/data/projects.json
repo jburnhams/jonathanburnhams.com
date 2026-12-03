@@ -3,7 +3,7 @@
   "categories": [
     {
       "id": "open-source",
-      "title": "Open source",
+      "title": "Open source libraries",
       "intro": "Libraries I have published to npm and PyPI under the MIT licence.",
       "projects": [
         {

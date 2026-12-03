@@ -10,7 +10,7 @@ describe('Code page', () => {
   it('lists each project under its category, with what it solves and how it is built and checked', () => {
     renderWithStrata(<Code />)
     expect(screen.getByRole('heading', { level: 1, name: 'Code' })).toBeInTheDocument()
-    const oss = screen.getByRole('region', { name: 'Open source' })
+    const oss = screen.getByRole('region', { name: 'Open source libraries' })
     const names = within(oss).getAllByRole('heading', { level: 3 }).map(h => h.textContent)
     expect(names).toEqual(['strata-react', 'strata-python', 'image-stitch', 'leaflet-node', 'rom-scout'])
     const strata = screen.getByRole('article', { name: 'strata-react' })
@@ -25,6 +25,17 @@ describe('Code page', () => {
     expect(screen.getByRole('link', { name: 'strata-react: Source' })).toHaveAttribute('href', 'https://github.com/jburnhams/strata-react')
     expect(screen.getByRole('link', { name: 'image-stitch: npm' })).toHaveAttribute('href', 'https://www.npmjs.com/package/image-stitch')
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/jburnhams')
+  })
+
+  it('links to each section from the top of the page', () => {
+    renderWithStrata(<Code />)
+    const nav = screen.getByRole('navigation', { name: 'Sections' })
+    const links = within(nav).getAllByRole('link')
+    expect(links.map(l => l.textContent)).toEqual(['Open source libraries', 'Projects', 'Fun'])
+    for (const l of links) {
+      const target = document.getElementById(l.getAttribute('href')!.slice(1))
+      expect(target).toHaveTextContent(l.textContent!)
+    }
   })
 
   it('gives every project a source link first and at least one paragraph', () => {

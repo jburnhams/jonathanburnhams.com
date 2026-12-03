@@ -108,5 +108,7 @@ describe('race pages', () => {
     expect(html).toContain('<img src="/code/lib-800.webp" width="800" height="500" alt="A picture" loading="lazy" />');
     expect(html).toContain('<a href="https://github.com/someone/lib">Source</a>');
     expect(html).toContain('<a href="https://github.com/someone">GitHub</a>');
+    expect(html).toContain('<nav aria-label="Sections"><ul><li><a href="#oss">Open source</a></li></ul></nav>');
+    expect(html).toContain('<h2 id="oss">Open source</h2>');
   });
 });
