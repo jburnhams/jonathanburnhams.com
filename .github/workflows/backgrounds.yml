@@ -38,7 +38,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Photo downloads from earlier runs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/backgrounds
           key: backgrounds-${{ github.run_id }}
@@ -47,7 +47,7 @@ jobs:
         if: inputs.review
         run: node scripts/backgrounds/backgrounds.mjs review
       - if: inputs.review
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: photo-review
           path: .photo-review
