@@ -21,7 +21,8 @@ describe('Homepage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Jonathan Burnhams' })).toBeInTheDocument()
     expect(screen.getByText(/ultramarathon runner and software developer/)).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Elsewhere' })
-    expect([...nav.querySelectorAll('a')].map(a => a.textContent)).toEqual(['Running', 'Training', 'Code', 'Strava', 'YouTube'])
+    expect([...nav.querySelectorAll('a')].map(a => a.textContent)).toEqual(['Running', 'Training', 'Code', 'Games', 'Strava', 'YouTube'])
+    expect(screen.getByRole('link', { name: 'Games' })).toHaveAttribute('href', 'https://games.jonathanburnhams.com/')
     expect(screen.getByRole('img', { name: 'A photo from Cape Wrath Ultra 2022' })).toBeInTheDocument()
   })
 

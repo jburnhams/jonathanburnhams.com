@@ -171,6 +171,7 @@ export function homePage(template, site) {
     ['/running/', 'Running'],
     ['/training/', 'Training'],
     ['/code/', 'Code'],
+    ['https://games.jonathanburnhams.com/', 'Games'],
     ['https://www.strava.com/athletes/jburnhams', 'Strava'],
     ['https://www.youtube.com/@JonathanBurnhams', 'YouTube'],
   ].map(([href, text]) => `<li><a href="${href}" class="type-heading">${text}</a></li>`).join('');
