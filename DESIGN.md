@@ -69,7 +69,7 @@ display serif, no mono labels as decoration.
 ## Layout
 
 - **Homepage:** the photo fills the window (`object-fit: cover`, with a focus point chosen per
-  photo so the subject is not cropped). The ink panel sits at the bottom start: name, a short intro, then the five
+  photo so the subject is not cropped). The ink panel sits at the bottom start: name, a short intro, then the six
   places to go as plain text links. The caption sits at the bottom end. On a phone the photo takes
   the top of the screen and the panel runs full width under it, so the photo is never covered by
   text it cannot fit.
@@ -82,7 +82,7 @@ display serif, no mono labels as decoration.
   reader has not asked for. The GitHub profile is linked
   from the intro. Words live in `src/data/projects.json`, which the build also writes into
   `dist/code/index.html` as plain HTML, so a shared link reads in full before the app loads.
-- **Other pages:** strata's `AppShell` is not used (five links do not need a sidebar). A slim
+- **Other pages:** strata's `AppShell` is not used (six links do not need a sidebar). A slim
   header with the name and the same links; content on the palette's ground; the page's photo as a
   short band at the top of Running and of race pages that have one.
 

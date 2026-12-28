@@ -1,7 +1,7 @@
-// The frame of every page but the homepage: his name (home), the same five places (GitHub is
+// The frame of every page but the homepage: his name (home), the same six places (GitHub is
 // reached through Code), and the colour-scheme choice (the site has no settings page, so it
 // is the compact one in the header).
-// No sidebar: five links do not need an app shell. The page's own photo, where it has one, is a
+// No sidebar: six links do not need an app shell. The page's own photo, where it has one, is a
 // band under this header (PhotoBand), and its palette colours the page.
 import { Link, NavLink, Outlet } from 'react-router';
 import { ColorSchemeChoice, cn } from 'strata-react';
@@ -12,6 +12,7 @@ const PLACES = [
   { label: 'Code', to: '/code' },
 ];
 const ELSEWHERE = [
+  { label: 'Games', href: 'https://games.jonathanburnhams.com/' },
   { label: 'Strava', href: 'https://www.strava.com/athletes/jburnhams' },
   { label: 'YouTube', href: 'https://www.youtube.com/@JonathanBurnhams' },
 ];

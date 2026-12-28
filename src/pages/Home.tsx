@@ -1,6 +1,6 @@
 // The homepage (Experience mode, DESIGN.md). One job: say who this is and send the visitor to the
-// races, training, films or code. A photo from one of his races fills the window and sets the
-// colours of everything on it; his name, a short intro in his own words and the five places to go sit on one solid panel made
+// races, training, films, code or games. A photo from one of his races fills the window and sets the
+// colours of everything on it; his name, a short intro in his own words and the six places to go sit on one solid panel made
 // from the photo's main colour; the photo's caption (which race, when, its route) is the only
 // other text, and "Another photo" changes the photo and with it the colours.
 import { useEffect, useMemo, useState } from 'react';
@@ -20,6 +20,7 @@ const PLACES: { label: string; to?: string; href?: string }[] = [
   { label: 'Running', to: '/running' },
   { label: 'Training', to: '/training' },
   { label: 'Code', to: '/code' },
+  { label: 'Games', href: 'https://games.jonathanburnhams.com/' },
   { label: 'Strava', href: 'https://www.strava.com/athletes/jburnhams' },
   { label: 'YouTube', href: 'https://www.youtube.com/@JonathanBurnhams' },
 ];
