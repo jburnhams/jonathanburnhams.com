@@ -20,6 +20,7 @@ describe('Homepage', () => {
     renderWithStrata(<Home order={[capeWrath, tor]} />)
     expect(screen.getByRole('heading', { level: 1, name: 'Jonathan Burnhams' })).toBeInTheDocument()
     expect(screen.getByText(/ultramarathon runner and software developer/)).toBeInTheDocument()
+    expect(screen.getByText(/my work on AI agents and how I test them/)).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Elsewhere' })
     expect([...nav.querySelectorAll('a')].map(a => a.textContent)).toEqual(['Running', 'Training', 'Code', 'Games', 'Strava', 'YouTube'])
     expect(screen.getByRole('link', { name: 'Games' })).toHaveAttribute('href', 'https://games.jonathanburnhams.com/')

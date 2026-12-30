@@ -20,6 +20,17 @@ describe('Code page', () => {
     expect(picture).toHaveAttribute('srcset', '/code/strata-react-800.webp 800w, /code/strata-react-1600.webp 1600w')
   })
 
+  it('puts the agent work first, with its design, the harness and the model service', () => {
+    renderWithStrata(<Code />)
+    expect(categories[0].id).toBe('agents')
+    const agents = screen.getByRole('region', { name: 'Agents and evals' })
+    const names = within(agents).getAllByRole('heading', { level: 3 }).map(h => h.textContent)
+    expect(names).toEqual(['agent-design', 'strata-agent', 'strata-models'])
+    expect(screen.getByRole('link', { name: 'strata-agent: Site and evals' })).toHaveAttribute('href', 'https://jburnhams.github.io/strata-agent/')
+    const projects = screen.getByRole('region', { name: 'Projects' })
+    expect(within(projects).getByRole('article', { name: 'taxonomies' })).toBeInTheDocument()
+  })
+
   it('links each project to its source, named by project, and the page to the GitHub profile', () => {
     renderWithStrata(<Code />)
     expect(screen.getByRole('link', { name: 'strata-react: Source' })).toHaveAttribute('href', 'https://github.com/jburnhams/strata-react')
@@ -31,7 +42,7 @@ describe('Code page', () => {
     renderWithStrata(<Code />)
     const nav = screen.getByRole('navigation', { name: 'Sections' })
     const links = within(nav).getAllByRole('link')
-    expect(links.map(l => l.textContent)).toEqual(['Open source libraries', 'Projects', 'Fun'])
+    expect(links.map(l => l.textContent)).toEqual(['Agents and evals', 'Open source libraries', 'Projects', 'Fun'])
     for (const l of links) {
       const target = document.getElementById(l.getAttribute('href')!.slice(1))
       expect(target).toHaveTextContent(l.textContent!)

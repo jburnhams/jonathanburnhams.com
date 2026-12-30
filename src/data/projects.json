@@ -2,6 +2,105 @@
   "github": "https://github.com/jburnhams",
   "categories": [
     {
+      "id": "agents",
+      "title": "Agents and evals",
+      "intro": "What I spend most of my time on now: a harness for AI agents that run unattended, and the evaluations that decide what goes into it.",
+      "projects": [
+        {
+          "name": "agent-design",
+          "summary": "agent-design is the written design for my agent harness, working title Keel.",
+          "body": [
+            "An agent left to run on its own fails in ways a chat never shows. It runs out of budget halfway, finishes without saying what it did, or asks a question of someone who isn't there. The design is about stopping each of those in the harness's code, not by asking nicely in the prompt.",
+            "It began as research and turned into something I use. Every decision is recorded with the alternatives I turned down and the evidence behind it, and the site keeps what is designed apart from what is actually built, which is less."
+          ],
+          "built": [
+            "TypeScript",
+            "JSON Schema records",
+            "a static site generated from them",
+            "strata-react"
+          ],
+          "checked": "A validator checks every record against its schema and every citation against a source on each change, and the implementation status is read from the code at a pinned revision, not from the design.",
+          "image": {
+            "src": "/code/agent-design",
+            "alt": "A flow diagram of one agent turn: assemble the prompt, ask the model, check authority, call a tool, check budget and completion",
+            "caption": "The loop every run goes round, from the design's site. The dots show which steps exist in code."
+          },
+          "links": [
+            {
+              "label": "Source",
+              "href": "https://github.com/jburnhams/agent-design"
+            },
+            {
+              "label": "Design site",
+              "href": "https://jburnhams.github.io/agent-design/"
+            }
+          ]
+        },
+        {
+          "name": "strata-agent",
+          "summary": "strata-agent is the harness itself, and the agents I run on it.",
+          "body": [
+            "Runs can stop and resume, wait on a batch, and only end through a check that they did what was asked. The main job so far is reviewing my own pull requests: the reviewer has no shell, reads only the checkout it was given, and is tied to one exact commit.",
+            "Changes are measured before they're kept. A second review pass found about ten points more of the known problems across 57 pull requests, at nearly twice the cost, and a third pass added nothing. The results that went the wrong way are on the site too."
+          ],
+          "built": [
+            "Python",
+            "FastAPI",
+            "SQLAlchemy and Alembic",
+            "MCP",
+            "strata-python and strata-react"
+          ],
+          "checked": "Strict type checks with pyright and ty, unit and integration tests that run without a network, coverage floors that only go up, and screenshot tests of the web app, all in CI. Each evaluation is kept as a record with its sample size and caveats.",
+          "image": {
+            "src": "/code/strata-agent",
+            "alt": "The review pipeline's three stages, context, review and post, above a table of the reviewer's tools and the limit on each",
+            "caption": "The pull request reviewer on strata-agent's site: three stages, and what each of its tools is allowed to do."
+          },
+          "links": [
+            {
+              "label": "Source",
+              "href": "https://github.com/jburnhams/strata-agent"
+            },
+            {
+              "label": "Site and evals",
+              "href": "https://jburnhams.github.io/strata-agent/"
+            }
+          ]
+        },
+        {
+          "name": "strata-models",
+          "summary": "strata-models is the one service all my apps go through to use a model, local or cloud.",
+          "body": [
+            "An app asks for a job, such as transcribe or faces, and not for a particular model. The service decides which model does it, queues the work for the one graphics card, and keeps count of what the cloud calls cost.",
+            "The model behind each job is picked by an experiment. Candidates are compared on the same examples, blind where a person is judging, and the site shows the comparisons side by side."
+          ],
+          "built": [
+            "Python",
+            "FastAPI",
+            "PyTorch",
+            "a standard-library-only client",
+            "strata-python and strata-react"
+          ],
+          "checked": "Unit and integration tests in CI with coverage floors, and the real models tested on the GPU machine. Each default links to the experiment that chose it.",
+          "image": {
+            "src": "/code/strata-models",
+            "alt": "Two generated pictures of a cathedral interior side by side with a divider to drag between them",
+            "caption": "One of the blind comparisons on strata-models' site: the same prompt drawn by a local model and a cloud one."
+          },
+          "links": [
+            {
+              "label": "Source",
+              "href": "https://github.com/jburnhams/strata-models"
+            },
+            {
+              "label": "Evaluations",
+              "href": "https://jburnhams.github.io/strata-models/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "open-source",
       "title": "Open source libraries",
       "intro": "Libraries I've published to npm and PyPI, all of them MIT licensed so feel free to use them.",
@@ -212,6 +311,35 @@
             {
               "label": "Site and experiments",
               "href": "https://jburnhams.github.io/strata-stills/"
+            }
+          ]
+        },
+        {
+          "name": "taxonomies",
+          "summary": "taxonomies is my research into naming things, and the vocabularies that came out of it.",
+          "body": [
+            "Agents and people working on the same project drift into different words for the same idea. So I read up on how classification is done properly, and wrote a method for agreeing the words first.",
+            "Each term is tested by having several raters sort examples under it, and it's only kept when they agree. There are ten vocabularies so far, and the one for agents is what my other projects are written in."
+          ],
+          "built": [
+            "Python",
+            "Markdown",
+            "a generated static site"
+          ],
+          "checked": "Scripts check each round's report against its raw answers on every pull request. Every source read has its own folder of notes.",
+          "image": {
+            "src": "/code/taxonomies",
+            "alt": "The taxonomies site's overview: ten domains, 1,051 terms and 93 sources, with a card for each vocabulary",
+            "caption": "The taxonomies site, with a card for each vocabulary and the lowest agreement score its terms reached."
+          },
+          "links": [
+            {
+              "label": "Source",
+              "href": "https://github.com/jburnhams/taxonomies"
+            },
+            {
+              "label": "Site",
+              "href": "https://jburnhams.github.io/taxonomies/"
             }
           ]
         }

@@ -11,12 +11,18 @@ import BuildTimestampBadge from './BuildTimestampBadge'
 const mockGetBuildTimestamp = vi.mocked(getBuildTimestamp)
 
 describe('BuildTimestampBadge', () => {
-  it('renders the fallback label before hydration', () => {
+  it('shows the build time itself, without waiting for anything to fill it in', () => {
     render(<BuildTimestampBadge />)
 
-    expect(
-      screen.getByText('Build timestamp unavailable', { exact: false })
-    ).toBeInTheDocument()
+    expect(screen.getByText(/^02\/01\/2024, \d{2}:\d{2}$/)).toBeInTheDocument()
+  })
+
+  it('says so when the timestamp cannot be read', () => {
+    mockGetBuildTimestamp.mockReturnValueOnce('not-a-date')
+
+    render(<BuildTimestampBadge />)
+
+    expect(screen.getByText('Build timestamp unavailable')).toBeInTheDocument()
   })
 
   it('exposes the build timestamp value as a data attribute', () => {
