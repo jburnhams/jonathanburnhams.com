@@ -354,7 +354,9 @@
           "name": "quake2ts",
           "summary": "Quake 2 ported to TypeScript, built using AI coding agents.",
           "body": [
-            "It's a real reimplementation rather than the original C compiled to run in the browser. It was ported a piece at a time from id Software's source: file formats, physics, monsters, networking, and renderers for both WebGL and WebGPU. Each piece is tested against the original C code.",
+            "It's a real reimplementation rather than the original C compiled to run in the browser. It was ported a piece at a time from id Software's source: file formats, physics, monsters, networking, and renderers for both WebGL and WebGPU.",
+            "What makes that possible with agents is that the right answer already exists and can be run. id's own C is compiled unmodified and given the same inputs as the TypeScript, and any difference fails a test. Across 180,000 frames of player movement and 300,000 collision traces, none differ. id's recorded demo plays back equal on all 2,528 frames, down to every entity, particle and sample of mixed sound.",
+            "The first run of each check found real bugs in code that already had passing unit tests: 58% of movement frames were wrong, and the player spawned with a maximum health of 0. The agents' own tests agreed with the agents' own code. It took an independent reference to show the code was wrong.",
             "You can play the first level on this page. The quake2ts site also has interactive labs that take each part apart."
           ],
           "built": [
@@ -362,7 +364,7 @@
             "WebGL 2 and WebGPU",
             "strata-react for the site"
           ],
-          "checked": "Differential tests against id's C, unit, integration and browser tests, and visual tests of both renderers, all in CI.",
+          "checked": "Oracles built from id's unmodified C, a fuzzer that plays the game against id's game code, unit, integration and browser tests, and visual tests of both renderers, all in CI.",
           "image": {
             "src": "/code/quake2ts",
             "alt": "A first-person view of a dim Quake 2 warehouse with crates, a pillar and a guard in the distance",
@@ -377,6 +379,10 @@
             {
               "label": "Source",
               "href": "https://github.com/jburnhams/quake2"
+            },
+            {
+              "label": "How it is checked",
+              "href": "https://github.com/jburnhams/quake2/blob/main/oracle/README.md"
             },
             {
               "label": "Site and labs",
