@@ -318,7 +318,7 @@
           "name": "taxonomies",
           "summary": "taxonomies is my research into naming things, and the vocabularies that came out of it.",
           "body": [
-            "Agents and people working on the same project drift into different words for the same idea. So I read up on how classification is done properly, and wrote a method for agreeing the words first.",
+            "Agents and people working on the same project drift into different words for the same idea. So I looked into how classification is done properly, and settled on a method for agreeing the words first.",
             "Each term is tested by having several raters sort examples under it, and it's only kept when they agree. There are ten vocabularies so far, and the one for agents is what my other projects are written in."
           ],
           "built": [
