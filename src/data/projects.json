@@ -110,7 +110,7 @@
           "summary": "A React and Tailwind framework for building app screens such as dashboards, tables and forms.",
           "body": [
             "The main idea is that loading, empty and error states are required by the types, so you can't forget to handle them. Accessibility (keyboard use, focus and screen readers) comes from React Aria.",
-            "Only the theme's own colours and sizes exist, so apps built with it stay consistent. The design rules are based on my own UX research, which is public.",
+            "Only the theme's own colours and sizes exist, so apps built with it stay consistent. The design rules come from UX research done for it, which is public.",
             "This website is built with it."
           ],
           "built": [
@@ -316,9 +316,9 @@
         },
         {
           "name": "taxonomies",
-          "summary": "taxonomies is my research into naming things, and the vocabularies that came out of it.",
+          "summary": "taxonomies is research into naming things, and the vocabularies that came out of it.",
           "body": [
-            "Agents and people working on the same project drift into different words for the same idea. So I looked into how classification is done properly, and settled on a method for agreeing the words first.",
+            "Agents and people working on the same project drift into different words for the same idea. So I had agents research how classification is done properly, and adopted a method for agreeing the words first.",
             "Each term is tested by having several raters sort examples under it, and it's only kept when they agree. There are ten vocabularies so far, and the one for agents is what my other projects are written in."
           ],
           "built": [
