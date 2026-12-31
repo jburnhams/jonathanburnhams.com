@@ -110,7 +110,7 @@
           "summary": "A React and Tailwind framework for building app screens such as dashboards, tables and forms.",
           "body": [
             "The main idea is that loading, empty and error states are required by the types, so you can't forget to handle them. Accessibility (keyboard use, focus and screen readers) comes from React Aria.",
-            "Only the theme's own colours and sizes exist, so apps built with it stay consistent. The design rules are based on research I wrote up, which is public.",
+            "Only the theme's own colours and sizes exist, so apps built with it stay consistent. The design rules are based on my own UX research, which is public.",
             "This website is built with it."
           ],
           "built": [
@@ -354,7 +354,7 @@
           "name": "quake2ts",
           "summary": "Quake 2 ported to TypeScript, built using AI coding agents.",
           "body": [
-            "It's a real reimplementation rather than the original C compiled to run in the browser. I ported it a piece at a time from id Software's source: file formats, physics, monsters, networking, and renderers for both WebGL and WebGPU. Each piece is tested against the original C code.",
+            "It's a real reimplementation rather than the original C compiled to run in the browser. It was ported a piece at a time from id Software's source: file formats, physics, monsters, networking, and renderers for both WebGL and WebGPU. Each piece is tested against the original C code.",
             "You can play the first level on this page. The quake2ts site also has interactive labs that take each part apart."
           ],
           "built": [
