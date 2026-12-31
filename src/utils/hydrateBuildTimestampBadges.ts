@@ -2,7 +2,7 @@ import { formatDateTime } from './dateFormatter';
 const BUILD_TIMESTAMP_ATTRIBUTE = 'data-build-timestamp'
 const FALLBACK_TEXT = 'Build timestamp unavailable'
 
-function formatTimestamp(rawValue: string | null) {
+export function formatTimestamp(rawValue: string | null) {
   if (!rawValue) {
     return null
   }

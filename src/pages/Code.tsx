@@ -1,5 +1,5 @@
-// Code. One question: "What does he build, and is it any good?" Finding: a few things he has
-// written and published, each with the problem it solves, what it is made of and how it is kept
+// Code. One question: "What does he build, and is it any good?" Finding: the agent work first
+// (what he wants to be known for), then a few things he has written and published, each with the problem it solves, what it is made of and how it is kept
 // working; everything else is one link away on GitHub. Read mode (DESIGN.md): a list to read down,
 // not a grid of cards. Each project is a row: its name, one sentence and its links on the start
 // side, the longer account on the end side. Words live in src/data/projects.json, shared with the
@@ -106,7 +106,7 @@ export default function Code() {
       <PlainBand title="Code">
         <p>
           Software I've built and maintain, all of it written with AI coding agents (agentic
-          coding). The libraries are listed first, and everything else is on{' '}
+          coding). The agent work comes first, then the libraries, and everything else is on{' '}
           <OutLink href={GITHUB}>GitHub</OutLink>.
         </p>
         <nav aria-label="Sections" className="mt-2">
